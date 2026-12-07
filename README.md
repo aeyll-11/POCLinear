@@ -1,8 +1,10 @@
 # linear-github-poc
 
-Every open Linear issue labeled `Feature` gets two sub-issues, `QA: <title>` (`type:qa`) and `Doc: <title>` (`type:doc`). Sub-features nest to any depth, and each one gets its own QA and Doc.
+Every open Linear issue labeled `Feature` gets three sub-issues: `Dev: <title>` (`type:dev`), `Doc: <title>` (`type:doc`) and `QA: <title>` (`type:qa`). Sub-features nest to any depth, and each one gets its own Dev, Doc and QA.
 
-QA and Doc issues are leaves. They never get children, so the automation cannot loop. It only creates leaves, never features.
+Dev, Doc and QA issues are leaves. They never get children, so the automation cannot loop. It only creates leaves, never features.
+
+Only Dev issues reach GitHub: an agent turns each one into a branch and a PR. Doc and QA stay in Linear and are done by people.
 
 ## How it runs
 
@@ -12,17 +14,17 @@ A GitHub Actions cron (`.github/workflows/reconcile.yml`) runs `npm run reconcil
 
 ```bash
 gh secret set LINEAR_API_KEY          # Linear → Settings → Security & access → Personal API keys
-gh variable set LINEAR_TEAM_KEY --body TES
+gh variable set LINEAR_TEAM_KEY --body POC
 gh workflow run reconcile.yml
 ```
 
 Locally:
 
 ```bash
-LINEAR_API_KEY=... LINEAR_TEAM_KEY=TES npm run reconcile:dry
+LINEAR_API_KEY=... LINEAR_TEAM_KEY=POC npm run reconcile:dry
 npm test
 ```
 
 ## Issue to PR
 
-Turn on Linear's GitHub integration for this repo (Linear → Settings → Integrations → GitHub). A branch or PR that names the issue key, such as `tes-12-add-login` or `Fixes TES-12`, links the PR. Linear then moves the issue to In Progress, In Review, and Done when the PR merges.
+Turn on Linear's GitHub integration for this repo (Linear → Settings → Integrations → GitHub). Only `type:dev` issues get a branch. A branch or PR that names the Dev issue key, such as `poc-14-add-login` or `Fixes POC-14`, links the PR. Linear then moves the issue to In Progress, In Review, and Done when the PR merges.

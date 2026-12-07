@@ -1,4 +1,4 @@
-name: Reconcile QA and Doc sub-issues
+name: Reconcile Dev, Doc and QA sub-issues
 
 on:
   schedule:

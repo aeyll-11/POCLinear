@@ -1,6 +1,6 @@
 export const FEATURE_LABEL = "Feature";
-export const LEAF_LABELS = { qa: "type:qa", doc: "type:doc" } as const;
-export const LEAF_TITLE_PREFIX = { qa: "QA", doc: "Doc" } as const;
+export const LEAF_LABELS = { dev: "type:dev", doc: "type:doc", qa: "type:qa" } as const;
+export const LEAF_TITLE_PREFIX = { dev: "Dev", doc: "Doc", qa: "QA" } as const;
 
 export type Leaf = keyof typeof LEAF_LABELS;
 export type Kind = "feature" | Leaf;
