@@ -126,5 +126,25 @@ export function linearClient(apiKey: string) {
     );
   }
 
-  return { openFeatures, leafLabelIds, createChild, diagnose };
+  async function setStatus(identifier: string, status: string): Promise<string> {
+    const found = await gql<{
+      issue: { id: string; state: { name: string }; team: { states: { nodes: { id: string; name: string }[] } } };
+    }>(
+      `query($id: String!) {
+        issue(id: $id) { id state { name } team { states { nodes { id name } } } }
+      }`,
+      { id: identifier },
+    );
+    const state = found.issue.team.states.nodes.find((s) => s.name === status);
+    if (!state) throw new Error(`${identifier}: no status named ${status}`);
+    if (found.issue.state.name !== status) {
+      await gql(
+        `mutation($id: String!, $stateId: String!) { issueUpdate(id: $id, input: { stateId: $stateId }) { success } }`,
+        { id: found.issue.id, stateId: state.id },
+      );
+    }
+    return found.issue.state.name;
+  }
+
+  return { openFeatures, leafLabelIds, createChild, diagnose, setStatus };
 }
