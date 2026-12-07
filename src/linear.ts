@@ -109,5 +109,22 @@ export function linearClient(apiKey: string) {
     return data.issueCreate.issue.identifier;
   }
 
-  return { openFeatures, leafLabelIds, createChild };
+  async function diagnose(teamKey: string) {
+    return gql<unknown>(
+      `query($teamKey: String!, $feature: String!) {
+        viewer { name }
+        teams { nodes { key name } }
+        all: issues(first: 50, filter: { team: { key: { eq: $teamKey } } }) {
+          nodes { identifier state { type } labels { nodes { name } } }
+        }
+        labeled: issues(first: 50, filter: {
+          team: { key: { eq: $teamKey } }
+          labels: { some: { name: { eq: $feature } } }
+        }) { nodes { identifier } }
+      }`,
+      { teamKey, feature: FEATURE_LABEL },
+    );
+  }
+
+  return { openFeatures, leafLabelIds, createChild, diagnose };
 }

@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      args:
+        description: "Extra reconciler flags: --dry-run or --diagnose"
+        required: false
+        default: ""
 
 concurrency:
   group: reconcile
@@ -18,7 +23,8 @@ jobs:
         with:
           node-version: 24
       - run: npm test
-      - run: npm run reconcile
+      - run: npm run reconcile -- $ARGS
         env:
+          ARGS: ${{ inputs.args }}
           LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
           LINEAR_TEAM_KEY: ${{ vars.LINEAR_TEAM_KEY }}

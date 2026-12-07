@@ -11,6 +11,11 @@ if (!apiKey || !teamKey) {
 }
 
 const linear = linearClient(apiKey);
+
+if (process.argv.includes("--diagnose")) {
+  console.log(JSON.stringify(await linear.diagnose(teamKey), null, 2));
+  process.exit(0);
+}
 const features = await linear.openFeatures(teamKey);
 const todo = plan(features);
 console.log(`${features.length} open features in ${teamKey}, ${todo.length} children missing.`);
