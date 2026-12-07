@@ -1,0 +1,11 @@
+{
+  "name": "linear-github-poc",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "reconcile": "node src/reconcile.ts",
+    "reconcile:dry": "node src/reconcile.ts --dry-run"
+  }
+}
