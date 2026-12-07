@@ -28,3 +28,9 @@ npm test
 ## Issue to PR
 
 Turn on Linear's GitHub integration for this repo (Linear → Settings → Integrations → GitHub). Only `type:dev` issues get a branch. A branch or PR that names the Dev issue key, such as `poc-14-add-login` or `Fixes POC-14`, links the PR. Linear then moves the issue to In Progress, In Review, and Done when the PR merges.
+
+## Sub-tasks of a Dev issue
+
+A Dev issue can have its own sub-issues, such as POC-34 under POC-31. Each one gets a branch off the parent's branch and a PR into that branch, not into `main`. The sync works the same way for PRs into any base branch: draft → In Progress, ready → In Review, merged into the parent branch → Done.
+
+Name only the sub-issue's key in a sub-task PR's branch, title and body. Linear's own GitHub integration links a PR to every issue key it finds. A sub-task PR titled "POC-34 (part of POC-31)" also moves POC-31 when it changes state.
