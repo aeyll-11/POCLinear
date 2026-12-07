@@ -29,3 +29,5 @@ npm test
 
 Turn on Linear's GitHub integration for this repo (Linear → Settings → Integrations → GitHub). Only `type:dev` issues get a branch. A branch or PR that names the Dev issue key, such as `poc-14-add-login` or `Fixes POC-14`, links the PR. Linear then moves the issue to In Progress, In Review, and Done when the PR merges.
 ;2;13~
+
+Sub-task POC-34 was tested on a PR into the POC-31 feature branch.
